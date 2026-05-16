@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0D1B3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CEO OF THE MIND">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230D1B3E'/><text y='75' x='10' font-size='70'>🧠</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEO OF THE MIND — Operator Protocol</title>
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --navy2: #1a2e5a;
+    --gold: #C9A84C;
+    --gold-light: #F5EDD0;
+    --white: #ffffff;
+    --gray: #4A4A4A;
+    --light-gray: #F4F4F4;
+    --mid-gray: #CCCCCC;
+    --navy-light: #E8EBF3;
+    --green-dark: #1A5C38;
+    --green-light: #E8F5EE;
+    --amber-dark: #7A4800;
+    --amber-light: #FFF8E8;
+    --red-dark: #8B1A1A;
+    --red-light: #FDEAEA;
+    --teal-dark: #0F4C5C;
+    --teal-light: #E3F2F5;
+    --purple: #3D1A6E;
+    --purple-light: #F0EBF8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f7;
+    color: var(--gray);
+    font-size: 14px;
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--navy);
+    padding: 0;
+    display: flex;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    padding: 14px 20px;
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+  }
+  .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .nav-btn:hover { color: var(--gold); }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 16px 20px 12px;
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+  }
+  .header h1 { color: var(--white); font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+  .header p { color: var(--gold); font-size: 11px; margin-top: 4px; letter-spacing: 0.5px; }
+  .header .date { color: var(--gold-light); font-size: 12px; margin-top: 6px; font-style: italic; }
+
+  /* PAGE */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* FORM */
+  .form-container { max-width: 900px; margin: 0 auto; padding: 16px; }
+
+  /* SECTION */
+  .section { margin-bottom: 16px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .section-header {
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    background: var(--navy);
+  }
+  .section-body { background: var(--white); padding: 14px; }
+
+  .step-header {
+    background: var(--navy2);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* PILLAR TABLE */
+  .pillar-table { width: 100%; border-collapse: collapse; margin-top: 0; }
+  .pillar-table th {
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    color: var(--white);
+  }
+  .pillar-table th:nth-child(1) { background: var(--navy); width: 18%; }
+  .pillar-table th:nth-child(2) { background: var(--green-dark); width: 27%; }
+  .pillar-table th:nth-child(3) { background: var(--amber-dark); width: 27%; }
+  .pillar-table th:nth-child(4) { background: var(--red-dark); width: 28%; }
+
+  .pillar-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--mid-gray);
+    vertical-align: middle;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .pillar-table tr:nth-child(even) td:first-child { background: var(--light-gray); }
+  .pillar-table tr:nth-child(odd) td:first-child { background: var(--white); }
+  .pillar-table td:first-child { font-weight: 700; color: var(--navy); font-size: 11px; }
+  .pillar-table td:nth-child(2) { background: var(--green-light); }
+  .pillar-table td:nth-child(3) { background: var(--amber-light); }
+  .pillar-table td:nth-child(4) { background: var(--red-light); }
+
+  .radio-option { display: flex; align-items: flex-start; gap: 6px; cursor: pointer; }
+  .radio-option input[type="radio"] { width: 16px; height: 16px; margin-top: 2px; cursor: pointer; accent-color: var(--navy); flex-shrink: 0; }
+
+  /* SCORE ROW */
+  .score-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+    background: var(--navy-light);
+    padding: 10px;
+    border-radius: 4px;
+    border: 1.5px solid var(--gold);
+  }
+  .score-item { display: flex; flex-direction: column; gap: 3px; }
+  .score-item label { font-size: 10px; font-weight: 700; color: var(--navy); }
+  .score-item input {
+    border: 1.5px solid var(--gold);
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--white);
+    text-align: center;
+    width: 100%;
+  }
+  .score-item.total input { color: var(--red-dark); font-size: 15px; }
+
+  /* AUTO TOTAL */
+  #total-display {
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 16px;
+    background: var(--navy);
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* SESSION TYPE */
+  .session-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .session-type-card {
+    padding: 12px;
+    border-radius: 4px;
+    border: 2px solid var(--mid-gray);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .session-type-card input { display: none; }
+  .session-type-card .score-range { font-size: 16px; font-weight: 700; }
+  .session-type-card .type-name { font-size: 11px; font-weight: 700; margin-top: 3px; }
+  .session-type-card .type-desc { font-size: 10px; margin-top: 4px; color: var(--gray); }
+  .session-type-card { cursor: pointer; transition: all 0.2s; opacity: 0.6; }
+  .session-type-card:hover { opacity: 0.85; transform: translateY(-1px); }
+  .session-type-card.full { background: var(--green-light); border-color: var(--green-dark); }
+  .session-type-card.full .score-range { color: var(--green-dark); }
+  .session-type-card.full .type-name { color: var(--green-dark); }
+  .session-type-card.modified { background: var(--amber-light); border-color: var(--amber-dark); }
+  .session-type-card.modified .score-range { color: var(--amber-dark); }
+  .session-type-card.modified .type-name { color: var(--amber-dark); }
+  .session-type-card.minimum { background: var(--red-light); border-color: var(--red-dark); }
+  .session-type-card.minimum .score-range { color: var(--red-dark); }
+  .session-type-card.minimum .type-name { color: var(--red-dark); }
+  .session-type-card.selected-full { background: var(--green-dark) !important; border-color: var(--green-dark) !important; opacity: 1 !important; box-shadow: 0 4px 12px rgba(26,92,56,0.4); transform: translateY(-2px); }
+  .session-type-card.selected-full .score-range, .session-type-card.selected-full .type-name, .session-type-card.selected-full .type-desc { color: var(--white) !important; }
+  .session-type-card.selected-modified { background: var(--amber-dark) !important; border-color: var(--amber-dark) !important; opacity: 1 !important; box-shadow: 0 4px 12px rgba(122,72,0,0.4); transform: translateY(-2px); }
+  .session-type-card.selected-modified .score-range, .session-type-card.selected-modified .type-name, .session-type-card.selected-modified .type-desc { color: var(--white) !important; }
+  .session-type-card.selected-minimum { background: var(--red-dark) !important; border-color: var(--red-dark) !important; opacity: 1 !important; box-shadow: 0 4px 12px rgba(139,26,26,0.4); transform: translateY(-2px); }
+  .session-type-card.selected-minimum .score-range, .session-type-card.selected-minimum .type-name, .session-type-card.selected-minimum .type-desc { color: var(--white) !important; }
+
+  /* SESSION RESULT */
+  #session-result {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* FRAME */
+  .frame-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+  .frame-item { display: flex; flex-direction: column; gap: 4px; }
+  .frame-item label { font-size: 11px; font-weight: 700; color: var(--navy); }
+  .frame-item input {
+    border: 1.5px solid var(--gold);
+    border-radius: 3px;
+    padding: 6px 8px;
+    font-size: 13px;
+    color: var(--gray);
+    background: var(--white);
+  }
+  .frame-note {
+    background: var(--navy-light);
+    border-left: 4px solid var(--navy);
+    padding: 8px 12px;
+    font-size: 11px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-top: 8px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* DURING SESSION */
+  .during-section { background: var(--teal-light); border-radius: 4px; padding: 12px; margin-bottom: 10px; }
+  .during-label { font-size: 11px; font-weight: 700; color: var(--teal-dark); margin-bottom: 8px; letter-spacing: 0.5px; }
+  .check-grid { display: grid; gap: 6px; }
+  .check-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .check-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--teal-dark);
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--teal-dark);
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .check-item input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--teal-dark); flex-shrink: 0; }
+  .check-item.checked { background: var(--teal-dark); color: var(--white); }
+
+  .decision-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    padding: 10px 12px;
+    border-radius: 4px;
+    border: 1.5px solid var(--teal-dark);
+    margin-top: 8px;
+  }
+  .decision-row label { font-size: 12px; font-weight: 700; color: var(--teal-dark); flex: 1; }
+  .decision-row input { width: 60px; border: 1.5px solid var(--teal-dark); border-radius: 3px; padding: 5px 8px; font-size: 14px; font-weight: 700; text-align: center; color: var(--navy); }
+  .decision-row span { font-size: 12px; color: var(--gray); }
+  #decision-warning { display: none; background: var(--red-dark); color: var(--white); padding: 8px 12px; border-radius: 4px; font-weight: 700; font-size: 12px; margin-top: 6px; text-align: center; }
+
+  /* POST SESSION */
+  .post-item { margin-bottom: 10px; }
+  .post-item label { display: block; font-size: 11px; font-weight: 700; color: var(--purple); margin-bottom: 4px; }
+  .post-item textarea {
+    width: 100%;
+    border: 1.5px solid var(--purple);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--gray);
+    resize: vertical;
+    min-height: 60px;
+    font-family: inherit;
+  }
+
+  .radio-row { display: flex; gap: 16px; align-items: center; margin-top: 4px; }
+  .radio-row label { font-size: 12px; font-weight: 600; color: var(--gray); display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .radio-row input[type="radio"] { width: 16px; height: 16px; accent-color: var(--purple); cursor: pointer; }
+
+  /* RECOVERY */
+  .recovery-table { width: 100%; border-collapse: collapse; }
+  .recovery-table td { padding: 8px 10px; border: 1px solid var(--mid-gray); font-size: 12px; vertical-align: middle; }
+  .recovery-table tr:nth-child(even) { background: var(--green-light); }
+  .recovery-table tr:nth-child(odd) { background: var(--white); }
+  .recovery-table td:first-child { font-weight: 700; color: var(--green-dark); width: 60%; }
+  .recovery-table input[type="time"] {
+    border: 1.5px solid var(--green-dark);
+    border-radius: 3px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+  .recovery-table input[type="radio"] { width: 16px; height: 16px; accent-color: var(--green-dark); cursor: pointer; }
+  .recovery-table label { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  .non-neg {
+    background: var(--red-light);
+    border: 1.5px solid var(--red-dark);
+    border-left: 5px solid var(--red-dark);
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red-dark);
+    margin-top: 10px;
+  }
+
+  /* SAVE BUTTON */
+  .save-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(201,168,76,0.4);
+  }
+  .save-btn:hover { background: #b8963e; transform: translateY(-1px); }
+  .save-btn:active { transform: translateY(0); }
+
+  .save-confirm {
+    display: none;
+    text-align: center;
+    padding: 12px;
+    background: var(--green-light);
+    border: 2px solid var(--green-dark);
+    border-radius: 6px;
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  /* HISTORY PAGE */
+  .history-container { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .history-empty { text-align: center; padding: 40px; color: var(--gray); font-style: italic; }
+  .history-card {
+    background: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 1px solid var(--mid-gray);
+  }
+  .history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--navy);
+    cursor: pointer;
+  }
+  .history-card-header .date { color: var(--gold); font-weight: 700; font-size: 13px; }
+  .history-card-header .score { color: var(--white); font-size: 12px; }
+  .history-card-header .type-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .type-badge.full { background: var(--green-light); color: var(--green-dark); }
+  .type-badge.modified { background: var(--amber-light); color: var(--amber-dark); }
+  .type-badge.minimum { background: var(--red-light); color: var(--red-dark); }
+  .history-card-body { display: none; padding: 16px; }
+  .history-card-body.open { display: block; }
+  .history-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .history-row .hl { font-weight: 700; color: var(--navy); min-width: 160px; }
+  .history-row .hv { color: var(--gray); }
+  .history-section-title { font-weight: 700; color: var(--navy); font-size: 11px; letter-spacing: 0.5px; margin: 10px 0 6px; text-transform: uppercase; border-bottom: 1px solid var(--mid-gray); padding-bottom: 3px; }
+  .delete-btn { background: var(--red-dark); color: var(--white); border: none; border-radius: 4px; padding: 5px 12px; font-size: 11px; cursor: pointer; margin-top: 10px; }
+
+  /* QUICK REF */
+  .ref-container { max-width: 900px; margin: 0 auto; padding: 16px; }
+  .ref-card { background: var(--white); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 12px; overflow: hidden; }
+  .ref-card-header { padding: 10px 14px; font-weight: 700; font-size: 13px; color: var(--white); }
+  .ref-card-body { padding: 14px; }
+  .ref-item { margin-bottom: 8px; font-size: 12px; line-height: 1.5; }
+  .ref-item strong { color: var(--navy); }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 12px; font-size: 10px; color: var(--gray); background: var(--navy); color: var(--gold); margin-top: 20px; }
+
+  @media (max-width: 600px) {
+    .session-types { grid-template-columns: 1fr; }
+    .frame-grid { grid-template-columns: 1fr; }
+    .check-grid.cols-3 { grid-template-columns: 1fr; }
+    .check-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+    .score-row { grid-template-columns: repeat(2, 1fr); }
+    .pillar-table { font-size: 10px; }
+    .pillar-table td { padding: 6px 6px; }
+  }
+</style>
+
+<script>
+// Inline manifest for PWA
+const manifestData = {
+  "name": "CEO OF THE MIND — Operator Protocol",
+  "short_name": "CEO OF THE MIND",
+  "description": "Daily operator protocol card — Morgan Lab",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0D1B3E",
+  "theme_color": "#0D1B3E",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%230D1B3E'/><text y='150' x='20' font-size='140'>🧠</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+const manifestUrl = URL.createObjectURL(blob);
+document.querySelector('link[rel="manifest"]').href = manifestUrl;
+</script>
+</head>
+<body>
+
+
+<div id="install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:2px solid var(--gold);padding:12px 16px;z-index:1000;align-items:center;justify-content:space-between;gap:10px;">
+  <div style="color:var(--gold-light);font-size:13px;font-weight:600;">📲 Install CEO OF THE MIND as an app on your phone</div>
+  <div style="display:flex;gap:8px;">
+    <button onclick="installApp()" style="background:var(--gold);color:var(--navy);border:none;border-radius:4px;padding:8px 16px;font-weight:700;font-size:12px;cursor:pointer;">Install</button>
+    <button onclick="dismissInstall()" style="background:none;color:var(--gold-light);border:1px solid var(--gold-light);border-radius:4px;padding:8px 12px;font-size:12px;cursor:pointer;">Later</button>
+  </div>
+</div>
+
+
+<div id="ios-install-note" style="background:var(--navy2);padding:8px 16px;text-align:center;font-size:11px;color:var(--gold-light);display:none;">
+  📱 iPhone users: tap the Share button then "Add to Home Screen" to install
+</div>
+<div class="nav">
+  <button class="nav-btn active" onclick="showPage('form')">📋 Daily Protocol</button>
+  <button class="nav-btn" onclick="showPage('history')">📊 History</button>
+  <button class="nav-btn" onclick="showPage('reference')">📚 Quick Reference</button>
+</div>
+
+<!-- FORM PAGE -->
+<div class="page active" id="page-form">
+  <div class="header">
+    <h1>CEO OF THE MIND — OPERATOR PROTOCOL CARD</h1>
+    <p>Morgan Lab &nbsp;/&nbsp; D. Morgan</p>
+    <div class="date" id="today-date"></div>
+  </div>
+
+  <div class="form-container">
+
+    <!-- PRE-SESSION -->
+    <div class="section">
+      <div class="section-header">PRE-SESSION</div>
+      <div class="step-header">STEP 1 — SCORE YOUR FOUR PILLARS</div>
+      <div class="section-body" style="padding-top:0;">
+        <table class="pillar-table">
+          <thead>
+            <tr>
+              <th>PILLAR</th>
+              <th>SCORE 3 — GREEN</th>
+              <th>SCORE 2 — AMBER</th>
+              <th>SCORE 1 — RED</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SLEEP</td>
+              <td><label class="radio-option"><input type="radio" name="sleep" value="3" onchange="updateTotal()"> 7hrs+ continuous — woke restored</label></td>
+              <td><label class="radio-option"><input type="radio" name="sleep" value="2" onchange="updateTotal()"> 6-7hrs — woke once — functional</label></td>
+              <td><label class="radio-option"><input type="radio" name="sleep" value="1" onchange="updateTotal()"> Under 6hrs — woke twice+ — unrestored</label></td>
+            </tr>
+            <tr>
+              <td>LAST SESSION</td>
+              <td><label class="radio-option"><input type="radio" name="last_session" value="3" onchange="updateTotal()"> Under 1.5hrs — light load — or no session</label></td>
+              <td><label class="radio-option"><input type="radio" name="last_session" value="2" onchange="updateTotal()"> 1.5-3hrs — moderate — neutral outcome</label></td>
+              <td><label class="radio-option"><input type="radio" name="last_session" value="1" onchange="updateTotal()"> Over 3hrs — 15+ decisions — major win/loss</label></td>
+            </tr>
+            <tr>
+              <td>LAST BREAK</td>
+              <td><label class="radio-option"><input type="radio" name="last_break" value="3" onchange="updateTotal()"> Fresh start — under 1hr activity today</label></td>
+              <td><label class="radio-option"><input type="radio" name="last_break" value="2" onchange="updateTotal()"> 1-2hrs since last proper break</label></td>
+              <td><label class="radio-option"><input type="radio" name="last_break" value="1" onchange="updateTotal()"> Over 2hrs active with no break</label></td>
+            </tr>
+            <tr>
+              <td>EMOTIONAL STATE</td>
+              <td><label class="radio-option"><input type="radio" name="emotional" value="3" onchange="updateTotal()"> Calm — settled — no unresolved load</label></td>
+              <td><label class="radio-option"><input type="radio" name="emotional" value="2" onchange="updateTotal()"> Neutral — functional — no strong pull</label></td>
+              <td><label class="radio-option"><input type="radio" name="emotional" value="1" onchange="updateTotal()"> Reactive — anxious — still processing</label></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div id="total-display">Select all four pillars to see your total score</div>
+        <div id="session-result"></div>
+      </div>
+
+      <div class="step-header">STEP 2 — MY SESSION TYPE TODAY</div>
+      <div class="section-body">
+        <div class="session-types">
+          <div class="session-type-card full" id="card-full" onclick="selectSessionType('full')">
+            <div class="score-range">10-12</div>
+            <div class="type-name">FULL SESSION</div>
+            <div class="type-desc">Full decisions. Full size. Go.</div>
+          </div>
+          <div class="session-type-card modified" id="card-modified" onclick="selectSessionType('modified')">
+            <div class="score-range">7-9</div>
+            <div class="type-name">MODIFIED SESSION</div>
+            <div class="type-desc">70% size. No new strategy. Extra pause after T1.</div>
+          </div>
+          <div class="session-type-card minimum" id="card-minimum" onclick="selectSessionType('minimum')">
+            <div class="score-range">4-6</div>
+            <div class="type-name">MINIMUM SESSION</div>
+            <div class="type-desc">Maintenance only. No new positions. No major decisions.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-header">STEP 3 — SESSION FRAME</div>
+      <div class="section-body">
+        <div class="frame-grid">
+          <div class="frame-item">
+            <label>Session ends at:</label>
+            <input type="time" id="session_end">
+          </div>
+          <div class="frame-item">
+            <label>Maximum decisions today:</label>
+            <input type="number" id="decision_budget" min="1" max="20" placeholder="___ / 20">
+          </div>
+          <div class="frame-item">
+            <label style="color:var(--navy);">Rule:</label>
+            <div class="frame-note">No major decisions in the first 10 minutes after opening.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DURING SESSION -->
+    <div class="section">
+      <div class="section-header" style="background:var(--teal-dark);">DURING SESSION</div>
+      <div class="section-body">
+        <div class="during-section">
+          <div class="during-label">BREAKS — 5 minutes minimum, no screens:</div>
+          <div class="check-grid cols-3">
+            <label class="check-item"><input type="checkbox" id="break_90" onchange="toggleCheck(this)"> 90 min break taken</label>
+            <label class="check-item"><input type="checkbox" id="break_180" onchange="toggleCheck(this)"> 180 min break taken</label>
+            <label class="check-item"><input type="checkbox" id="break_270" onchange="toggleCheck(this)"> 270 min break taken</label>
+          </div>
+        </div>
+
+        <div class="during-section">
+          <div class="during-label">T1 EVENTS — Mark each one. 60 sec pause before next decision:</div>
+          <div class="check-grid cols-4">
+            <label class="check-item"><input type="checkbox" id="t1_1" onchange="toggleCheck(this)"> T1 Event 1 — pause taken</label>
+            <label class="check-item"><input type="checkbox" id="t1_2" onchange="toggleCheck(this)"> T1 Event 2 — pause taken</label>
+            <label class="check-item"><input type="checkbox" id="t1_3" onchange="toggleCheck(this)"> T1 Event 3 — pause taken</label>
+            <label class="check-item"><input type="checkbox" id="t1_4" onchange="toggleCheck(this)"> T1 Event 4 — pause taken</label>
+          </div>
+        </div>
+
+        <div class="decision-row">
+          <label>Total decisions this session:</label>
+          <input type="number" id="total_decisions" min="0" max="99" placeholder="0" onchange="checkDecisions(this)">
+          <span>/ 20 &nbsp; Over 20: close the session.</span>
+        </div>
+        <div id="decision-warning">⚠️ SESSION CEILING REACHED — Close the session immediately.</div>
+      </div>
+    </div>
+
+    <!-- POST-SESSION -->
+    <div class="section">
+      <div class="section-header" style="background:var(--purple);">POST-SESSION</div>
+      <div class="section-body">
+        <div class="post-item">
+          <label>One decision I made right after a T1 event — was it correct?</label>
+          <textarea id="post_t1" placeholder="Write your review here..."></textarea>
+        </div>
+        <div class="post-item">
+          <label>One thing that worked this session:</label>
+          <textarea id="post_worked" placeholder="Write here..."></textarea>
+        </div>
+        <div class="post-item">
+          <label>One thing to change next session:</label>
+          <textarea id="post_change" placeholder="Write here..."></textarea>
+        </div>
+        <div class="post-item">
+          <label>Dopamine reset activity done before next session?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="dop_reset" value="yes"> Yes</label>
+            <label><input type="radio" name="dop_reset" value="no"> No</label>
+          </div>
+        </div>
+        <div class="post-item">
+          <label>Overall session rating:</label>
+          <div class="radio-row">
+            <label><input type="radio" name="session_rating" value="Strong"> Strong</label>
+            <label><input type="radio" name="session_rating" value="Average"> Average</label>
+            <label><input type="radio" name="session_rating" value="Weak"> Weak</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOVERY -->
+    <div class="section">
+      <div class="section-header" style="background:var(--green-dark);">RECOVERY — BUILD TOMORROW'S SUBSTRATE TONIGHT</div>
+      <div class="section-body">
+        <table class="recovery-table">
+          <tr>
+            <td>Bed time target tonight</td>
+            <td><input type="time" id="bed_time"></td>
+          </tr>
+          <tr>
+            <td>Wake time target tomorrow</td>
+            <td><input type="time" id="wake_time"></td>
+          </tr>
+          <tr>
+            <td>Screens off 60 mins before bed</td>
+            <td>
+              <div class="radio-row">
+                <label><input type="radio" name="screens_off" value="yes"> Yes</label>
+                <label><input type="radio" name="screens_off" value="no"> No</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Room temperature 18-19 degrees</td>
+            <td>
+              <div class="radio-row">
+                <label><input type="radio" name="room_temp" value="yes"> Yes</label>
+                <label><input type="radio" name="room_temp" value="no"> No</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>7 hours minimum protected</td>
+            <td>
+              <div class="radio-row">
+                <label><input type="radio" name="seven_hrs" value="yes"> Yes</label>
+                <label><input type="radio" name="seven_hrs" value="no"> No</label>
+              </div>
+            </td>
+          </tr>
+        </table>
+        <div class="non-neg">NON-NEGOTIABLE: Below 6 hours sleep the readiness score cannot reach Full Session threshold regardless of any other factor.</div>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveSession()">💾 SAVE SESSION</button>
+    <div class="save-confirm" id="save-confirm">✅ Session saved successfully! Your record has been added to History.</div>
+
+  </div>
+  <div class="footer">CEO OF THE MIND — Morgan Lab — D. Morgan — 2025</div>
+</div>
+
+<!-- HISTORY PAGE -->
+<div class="page" id="page-history">
+  <div class="header">
+    <h1>SESSION HISTORY</h1>
+    <p>All your saved sessions — most recent first</p>
+  </div>
+  <div class="history-container" id="history-container"></div>
+  <div class="footer">CEO OF THE MIND — Morgan Lab — D. Morgan — 2025</div>
+</div>
+
+<!-- QUICK REFERENCE PAGE -->
+<div class="page" id="page-reference">
+  <div class="header">
+    <h1>QUICK REFERENCE</h1>
+    <p>The science behind the protocol — one glance, no scrolling</p>
+  </div>
+  <div class="ref-container">
+    <div class="ref-card">
+      <div class="ref-card-header" style="background:var(--red-dark);">⚡ Decision Fatigue — Chapter 1</div>
+      <div class="ref-card-body">
+        <div class="ref-item"><strong>What it is:</strong> Your executive resource depletes with every decision. One battery powers everything — impulse control, emotion regulation, decision quality.</div>
+        <div class="ref-item"><strong>The number:</strong> 8.35 minutes vs 20.86 minutes persistence after one act of self-control — Baumeister 1998.</div>
+        <div class="ref-item"><strong>Your fix:</strong> 90 minute breaks. Maximum 20 decisions per session. Front-load your highest stakes decisions first.</div>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-card-header" style="background:var(--amber-dark);">🎯 Dopamine — Chapter 2</div>
+      <div class="ref-card-body">
+        <div class="ref-item"><strong>What it is:</strong> Dopamine fires for the gap between expected and received reward. Once a result becomes predictable it produces zero signal. The win stops feeling like a win.</div>
+        <div class="ref-item"><strong>The number:</strong> Every peak produces a proportional trough below baseline. The higher the spike the deeper the drop.</div>
+        <div class="ref-item"><strong>Your fix:</strong> Attach dopamine to effort not outcome. Vary your inputs. Mandatory rest after any major win or loss before the next push.</div>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-card-header" style="background:var(--teal-dark);">👁️ Attentional Blink — Chapter 3</div>
+      <div class="ref-card-body">
+        <div class="ref-item"><strong>What it is:</strong> After every significant event your brain suppresses incoming signal processing for 180-450ms. Detection drops below 60%. Intrusion errors triple.</div>
+        <div class="ref-item"><strong>The number:</strong> 73% of trader losing days start with one bad trade that snowballed.</div>
+        <div class="ref-item"><strong>Your fix:</strong> 60 second pause after every T1 event. No analytics checks immediately after a significant result.</div>
+      </div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-card-header" style="background:var(--green-dark);">🛏️ Sleep — Chapter 4</div>
+      <div class="ref-card-body">
+        <div class="ref-item"><strong>What it is:</strong> Sleep is not rest. It is the maintenance window. The glymphatic system clears toxic waste from your brain exclusively during sleep.</div>
+        <div class="ref-item"><strong>The number:</strong> 7 hours is the documented optimal. Below 6 hours equals 24 hour total deprivation after 10 days. Recovery sleep returns only 50% of what was lost.</div>
+        <div class="ref-item"><strong>Your fix:</strong> 7 hours minimum non-negotiable. Consistent bed and wake times every day including weekends. No screens 60 minutes before bed.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">CEO OF THE MIND — Morgan Lab — D. Morgan — 2025</div>
+</div>
+
+<script>
+// Session type selection
+var selectedSessionType = '';
+function selectSessionType(type) {
+  // Remove all selected classes
+  document.getElementById('card-full').className = 'session-type-card full';
+  document.getElementById('card-modified').className = 'session-type-card modified';
+  document.getElementById('card-minimum').className = 'session-type-card minimum';
+  // Add selected class to clicked card
+  document.getElementById('card-' + type).className = 'session-type-card ' + type + ' selected-' + type;
+  selectedSessionType = type;
+}
+
+// Set today's date
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+// Show page
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'history') loadHistory();
+}
+
+// Toggle checkbox visual
+function toggleCheck(el) {
+  el.parentElement.classList.toggle('checked', el.checked);
+}
+
+// Update total score
+function updateTotal() {
+  const sleep = document.querySelector('input[name="sleep"]:checked');
+  const ls = document.querySelector('input[name="last_session"]:checked');
+  const lb = document.querySelector('input[name="last_break"]:checked');
+  const em = document.querySelector('input[name="emotional"]:checked');
+
+  if (!sleep || !ls || !lb || !em) {
+    document.getElementById('total-display').textContent = 'Select all four pillars to see your total score';
+    document.getElementById('session-result').style.display = 'none';
+    return;
+  }
+
+  const total = parseInt(sleep.value) + parseInt(ls.value) + parseInt(lb.value) + parseInt(em.value);
+  document.getElementById('total-display').textContent = 'TOTAL SCORE: ' + total + ' / 12';
+
+  const result = document.getElementById('session-result');
+  result.style.display = 'block';
+
+  if (total >= 10) {
+    result.style.background = 'var(--green-light)';
+    result.style.color = 'var(--green-dark)';
+    result.style.border = '2px solid var(--green-dark)';
+    result.textContent = '✅ FULL SESSION — Full decisions. Full size. Go.';
+  } else if (total >= 7) {
+    result.style.background = 'var(--amber-light)';
+    result.style.color = 'var(--amber-dark)';
+    result.style.border = '2px solid var(--amber-dark)';
+    result.textContent = '⚠️ MODIFIED SESSION — 70% size. No new strategy. Extra pause after T1.';
+  } else {
+    result.style.background = 'var(--red-light)';
+    result.style.color = 'var(--red-dark)';
+    result.style.border = '2px solid var(--red-dark)';
+    result.textContent = '🛑 MINIMUM SESSION — Maintenance only. No new positions. No major decisions.';
+  }
+}
+
+// Check decision ceiling
+function checkDecisions(el) {
+  const val = parseInt(el.value) || 0;
+  document.getElementById('decision-warning').style.display = val > 20 ? 'block' : 'none';
+}
+
+// Get radio value
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
+}
+
+// Save session
+function saveSession() {
+  const sleep = document.querySelector('input[name="sleep"]:checked');
+  const ls = document.querySelector('input[name="last_session"]:checked');
+  const lb = document.querySelector('input[name="last_break"]:checked');
+  const em = document.querySelector('input[name="emotional"]:checked');
+
+  if (!sleep || !ls || !lb || !em) {
+    alert('Please score all four pillars before saving.');
+    return;
+  }
+
+  const total = parseInt(sleep.value) + parseInt(ls.value) + parseInt(lb.value) + parseInt(em.value);
+  let sessionType = total >= 10 ? 'Full' : total >= 7 ? 'Modified' : 'Minimum';
+
+  const now = new Date();
+  const key = 'session_' + now.toISOString().replace(/[:.]/g, '-');
+
+  const data = {
+    date: now.toLocaleDateString('en-GB', {weekday:'long', year:'numeric', month:'long', day:'numeric'}),
+    time: now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}),
+    timestamp: now.toISOString(),
+    sleep: sleep.value,
+    last_session: ls.value,
+    last_break: lb.value,
+    emotional: em.value,
+    total: total,
+    session_type: sessionType,
+    manual_session_type: selectedSessionType,
+    session_end: document.getElementById('session_end').value,
+    decision_budget: document.getElementById('decision_budget').value,
+    break_90: document.getElementById('break_90').checked,
+    break_180: document.getElementById('break_180').checked,
+    break_270: document.getElementById('break_270').checked,
+    t1_1: document.getElementById('t1_1').checked,
+    t1_2: document.getElementById('t1_2').checked,
+    t1_3: document.getElementById('t1_3').checked,
+    t1_4: document.getElementById('t1_4').checked,
+    total_decisions: document.getElementById('total_decisions').value,
+    post_t1: document.getElementById('post_t1').value,
+    post_worked: document.getElementById('post_worked').value,
+    post_change: document.getElementById('post_change').value,
+    dop_reset: getRadio('dop_reset'),
+    session_rating: getRadio('session_rating'),
+    bed_time: document.getElementById('bed_time').value,
+    wake_time: document.getElementById('wake_time').value,
+    screens_off: getRadio('screens_off'),
+    room_temp: getRadio('room_temp'),
+    seven_hrs: getRadio('seven_hrs'),
+  };
+
+  localStorage.setItem(key, JSON.stringify(data));
+
+  // Show confirmation
+  document.getElementById('save-confirm').style.display = 'block';
+  setTimeout(() => document.getElementById('save-confirm').style.display = 'none', 4000);
+
+  // Reset form
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = false; c.parentElement.classList.remove('checked'); });
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  document.querySelectorAll('input[type="number"]').forEach(n => n.value = '');
+  document.querySelectorAll('input[type="time"]').forEach(t => t.value = '');
+  document.getElementById('total-display').textContent = 'Select all four pillars to see your total score';
+  document.getElementById('session-result').style.display = 'none';
+  document.getElementById('decision-warning').style.display = 'none';
+}
+
+// Load history
+function loadHistory() {
+  const container = document.getElementById('history-container');
+  const keys = Object.keys(localStorage).filter(k => k.startsWith('session_')).sort().reverse();
+
+  if (keys.length === 0) {
+    container.innerHTML = '<div class="history-empty">No sessions recorded yet.<br>Complete your first session to start your history.</div>';
+    return;
+  }
+
+  container.innerHTML = '';
+  keys.forEach(key => {
+    const data = JSON.parse(localStorage.getItem(key));
+    const typeBadge = data.session_type ? data.session_type.toLowerCase() : 'full';
+
+    const card = document.createElement('div');
+    card.className = 'history-card';
+    card.innerHTML = `
+      <div class="history-card-header" onclick="toggleHistory(this)">
+        <div class="date">📅 ${data.date} — ${data.time}</div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="score">Score: ${data.total}/12</div>
+          <div class="type-badge ${typeBadge}">${data.session_type}</div>
+        </div>
+      </div>
+      <div class="history-card-body">
+        <div class="history-section-title">Pre-Session Scores</div>
+        <div class="history-row"><span class="hl">Sleep:</span><span class="hv">${data.sleep}/3</span></div>
+        <div class="history-row"><span class="hl">Last Session:</span><span class="hv">${data.last_session}/3</span></div>
+        <div class="history-row"><span class="hl">Last Break:</span><span class="hv">${data.last_break}/3</span></div>
+        <div class="history-row"><span class="hl">Emotional:</span><span class="hv">${data.emotional}/3</span></div>
+        <div class="history-row"><span class="hl">Total:</span><span class="hv">${data.total}/12 — ${data.session_type} Session</span></div>
+        ${data.session_end ? `<div class="history-row"><span class="hl">Session end:</span><span class="hv">${data.session_end}</span></div>` : ''}
+        ${data.total_decisions ? `<div class="history-row"><span class="hl">Total decisions:</span><span class="hv">${data.total_decisions}/20</span></div>` : ''}
+        ${data.session_rating ? `<div class="history-row"><span class="hl">Session rating:</span><span class="hv">${data.session_rating}</span></div>` : ''}
+        ${data.post_t1 ? `<div class="history-section-title">Post-Session Review</div><div class="history-row"><span class="hl">T1 decision review:</span><span class="hv">${data.post_t1}</span></div>` : ''}
+        ${data.post_worked ? `<div class="history-row"><span class="hl">What worked:</span><span class="hv">${data.post_worked}</span></div>` : ''}
+        ${data.post_change ? `<div class="history-row"><span class="hl">Change next session:</span><span class="hv">${data.post_change}</span></div>` : ''}
+        ${data.bed_time ? `<div class="history-section-title">Recovery</div><div class="history-row"><span class="hl">Bed time:</span><span class="hv">${data.bed_time}</span></div>` : ''}
+        ${data.wake_time ? `<div class="history-row"><span class="hl">Wake time:</span><span class="hv">${data.wake_time}</span></div>` : ''}
+        <button class="delete-btn" onclick="deleteSession('${key}')">Delete this session</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleHistory(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+function deleteSession(key) {
+  if (confirm('Delete this session record?')) {
+    localStorage.removeItem(key);
+    loadHistory();
+  }
+}
+
+
+// Show iOS install note for Safari
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone) {
+  document.getElementById('ios-install-note').style.display = 'block';
+}
+
+// PWA Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').style.display = 'flex';
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('install-banner').style.display = 'none';
+    });
+  }
+}
+
+function dismissInstall() {
+  document.getElementById('install-banner').style.display = 'none';
+}
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swCode = `
+const CACHE = 'ceo-mind-v1';
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/'])));
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+});
+    `;
+    const blob = new Blob([swCode], {type: 'application/javascript'});
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
